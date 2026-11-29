@@ -104,3 +104,15 @@ Project facts follow the supplied resume and portfolio. Samyang's research tool 
 ## 2026-11-27 card layout restored
 
 Restored the expanded question/answer/follow-up cards. Removed paragraph accordions, expand/collapse-all controls and breadcrumbs. Kept top and bottom previous/next question controls with deck-aware page counts and boundary states. Answer content, editing, translation and audio remain unchanged.
+
+## 2026-11-29 CEO leadership, culture and product focus
+
+The default CEO deck now prioritizes 32 leadership, culture, CEO-partnership and product questions. Eight bilingual questions (CEO45–52) and sixteen follow-up pairs were added. The introduction now leads with customer outcomes and team leadership. All 20 technical questions remain available in a separate supplemental sidebar section, collapsed by default. The main CEO audio button plays the 32-question core; the complete English playlist keeps core questions before technical supplements.
+
+`ceoCore` and `practiceOrder` define membership and order while preserving stable IDs, saved edits and the corrected CEO21 incident account. The first root visit after this update focuses on the core deck; explicit hashes remain authoritative. The site retains expanded Q&A cards and previous/next buttons without breadcrumbs or expand/collapse controls. The new PDF presents the core 32 first and the technical 20 as supplemental chapters. Culture and product questions are preparation scenarios, not a confirmed BEN evaluation rubric or description of internal culture.
+
+## Cue-card website
+
+A separate experience is available at `cue/` (GitHub Pages `/ben-interview-practice/cue/`). It shows only questions and answers. The default vertical feed contains the 32 core parent questions, with horizontally scrollable follow-up previews under each. Selecting a card opens a full-screen native dialog with the complete answer. A horizontal related-card rail includes the parent, its follow-ups and adjacent parent questions; the selected card is highlighted and centered. Previous/next controls and arrow keys traverse all questions and follow-ups in the current deck (97 core cards, 60 supplemental cards, 157 total). Escape or the close button returns to the feed.
+
+English, Korean and bilingual viewing are supported. Main answer edits stored in the existing site's localStorage are read without changing those records. No personal edits are published. The cue site links back to the full practice site and reuses the existing content and answer sources.
