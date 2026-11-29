@@ -27,7 +27,7 @@ function selectCard(id,{scroll=true,focus=true,force=false}={}){
  if(scroll)centerCard(id);
  if(focus)activeCard.scrollTop=0;
  const button=$('questionButtons').querySelector('[aria-current="true"]');button?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
- if($('versionTwo'))$('versionTwo').href='./v2/?v=20261129-3#'+id;history.replaceState(null,'','#'+id);
+ if($('versionTwo'))$('versionTwo').href='./v2/?v=20261129-4#'+id;history.replaceState(null,'','#'+id);
 }
 function nearestCard(){const middle=stage.scrollLeft+stage.clientWidth/2;let best=null,distance=Infinity;for(const card of stage.querySelectorAll('.study-card')){const d=Math.abs(card.offsetLeft+card.offsetWidth/2-middle);if(d<distance){best=card;distance=d;}}return best?.dataset.card;}
 function settleScroll(){clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const id=nearestCard();if(id&&id!==selected)selectCard(id,{scroll:false,focus:false});},140);}

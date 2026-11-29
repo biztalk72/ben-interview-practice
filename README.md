@@ -120,3 +120,5 @@ A separate horizontal preview rail includes the previous/current/next question p
 ## Cue-card versions
 
 The established centered-family layout remains V1 at `cue/`. V2 at `cue/v2/` is a separate cover-flow carousel: the full active question family is centered, adjacent cards are scaled and rotated previews, and pointer dragging, touch swipes, horizontal trackpad gestures, arrows, pagination dots and a direct question picker navigate cyclically. No automatic playback is used. Each active card retains its full answer and follow-ups with internal vertical scrolling. V1 and V2 have reciprocal links that preserve the current question ID and share the same data, language preference and private main-answer edits. Reduced-motion preferences disable visual transitions.
+
+V2 also includes V1's right-side vertical question index. Question buttons, carousel gestures, arrows, pagination dots and the direct picker share the same selection state. The index follows deck/language changes, keeps the active question visible, and becomes a compact numbered rail on mobile.
