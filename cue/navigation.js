@@ -6,7 +6,7 @@ const topics=[
  ['CEO25','CEO26','CEO27','CEO28','CEO29','CEO30','CEO31','CEO32','CEO33','CEO34','CEO35','CEO36'],
  ['CEO37','CEO38','CEO39','CEO40','CEO41','CEO42','CEO43','CEO44']
 ];
-export function questionDeck(cards,deck){return cards.filter(c=>deck==='core'?c.ceoCore:deck==='technical'?!c.ceoCore:true).sort((a,b)=>a.practiceOrder-b.practiceOrder);}
+export function questionDeck(cards,deck){return cards.filter(c=>deck==='core'?c.ceoCore:deck==='technical'?['ben-technical','project-technical'].includes(c.ceoTrack):true).sort((a,b)=>a.practiceOrder-b.practiceOrder);}
 export function relatedQuestions(cards,id){
  const i=cards.findIndex(c=>c.id===id);if(i<0)return [];
  const result=[],seen=new Set(),add=(card,label)=>{if(card&&!seen.has(card.id)){seen.add(card.id);result.push({card,label});}};

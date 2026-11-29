@@ -1,10 +1,11 @@
-import {answerFor} from './answer-state.js?v=20261129-1';
+import {practiceAnswer} from './focus.js?v=20261129-5';
+import {answerFor} from './answer-state.js?v=20261129-5';
 export function questionEnglish(card){return card.questionEn||card.title;}
 export function orderedQuestions(cards,answers){return cards.filter(c=>answers[c.id]).sort((a,b)=>(a.practiceOrder||a.ceoOrder|| (a.openingOrder?100+a.openingOrder:1000))-(b.practiceOrder||b.ceoOrder|| (b.openingOrder?100+b.openingOrder:1000)));}
 export function englishDialogue(card,base,record={}){
  const pair=answerFor(base,record);if(pair.enStale)return [];
  const items=[{text:questionEnglish(card),kind:'질문'},{text:pair.en,kind:'답변'}];
- for(const f of base.followups||[])items.push({text:f.questionEn,kind:'후속 질문'},{text:f.en,kind:'후속 답변'});
+ for(const f of practiceAnswer(card,base).followups||[])items.push({text:f.questionEn,kind:'후속 질문'},{text:f.en,kind:'후속 답변'});
  return items.filter(x=>x.text?.trim()).map(x=>({...x,lang:'en-US',cardId:card.id,title:questionEnglish(card)}));
 }
 export function englishPlaylist(cards,answers,records={}){

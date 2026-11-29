@@ -22,3 +22,5 @@
 .nav-track{padding:16px 12px 6px;color:#a7c9c4;font-size:.76rem;font-weight:700;list-style:none}.pdf-download{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--teal,#176e5e);text-underline-offset:3px}
 
 .reader-page-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:8px}.reader-page-controls button{background:transparent;border:0;color:var(--teal);padding:8px;min-height:40px;font-size:13px}.reader-page-controls>span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.reader-title:focus-visible{outline:2px solid var(--teal);outline-offset:5px}.reader{scroll-margin-top:16px}@media(max-width:800px){.reader-page-controls{padding:5px 8px}}@media print{.reader-page-controls{display:none!important}}
+
+strong.intent-keyword,.prose strong.intent-keyword{color:#7b233b;font-weight:750}
