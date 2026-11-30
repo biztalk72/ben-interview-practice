@@ -24,6 +24,12 @@ The original HR, five-stage, technical, STAR, pressure, cue-card and guide categ
 - In V3, click/tap a word in a main or follow-up question/answer to toggle its burgundy keyword emphasis, including preselected keywords. Enter/Space works on focused words. Changes persist in this browser only, per occurrence, Q&A and language; dragging and selecting text do not mark words. Storage failures are reported in the footer.
 - V3 keeps an independent language preference and uses its authored answers, so saved V1/V2 edits cannot silently replace the new English. V1/V2 answers and saved records remain available in those versions. Version links preserve the selected core question.
 
+## V4 JD / Specialty revision (2026-11-30)
+
+`cue/v4/` contains 26 revised bilingual main Q&As and 26 follow-ups, based on the supplied Director of Engineering JD and the candidate's resume/portfolio. It emphasizes software leadership, production AI integration, enterprise deployment, global peer collaboration, direct customer engagement and reusable enablement. AI/ML, QA, Product and Customer Success retain their own leadership. Questions cover customer-facing time allocation (to be agreed, not an invented historical percentage), escalation, real-time SLOs, release operations and commercialization. Samyang MVP/design work is distinguished from EdenTnS production deployments; unknown ELM internals, GPU configurations and tuning runs are not asserted.
+
+V4 has its own language and clicked-keyword storage; V3 selections remain in V3. The authored bilingual PDF is available from the V4 header. Its default highlights match V4's curated phrases; browser-local word edits are separate.
+
 ## Run locally
 
 ```sh

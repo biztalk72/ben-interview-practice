@@ -1,0 +1,2 @@
+export function wrapIndex(index,length){return length?((index%length)+length)%length:0;}
+export function visibleCards(cards,index,radius=2){if(!cards.length)return [];const seen=new Set(),result=[];for(const offset of [0,...Array.from({length:radius},(_,i)=>[-i-1,i+1]).flat()]){const at=wrapIndex(index+offset,cards.length);if(!seen.has(at)){seen.add(at);result.push({card:cards[at],index:at,offset});}}return result.sort((a,b)=>a.offset-b.offset);}
