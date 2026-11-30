@@ -1,5 +1,5 @@
 import {practiceAnswer} from '../../focus.js?v=20261129-5';
-import {highlight} from './highlights.js?v=20261130-1';
+import {interactiveHighlight,loadOverrides,toggleOverride,STORAGE_KEY} from './word-keywords.js?v=20261130-2';
 import {content} from './content.js?v=20261130-1';
 import {questionDeck,relatedQuestions} from '../navigation.js?v=20261129-5';
 import {wrapIndex,visibleCards} from './carousel-state.js?v=20261130-1';
@@ -7,6 +7,9 @@ const $=id=>document.getElementById(id),stage=$('carousel'),container=$('cards')
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cards=[],answers={},questions=[],index=0,deck='core',language='en',cardWidth=650,nodes=new Map(),needed=new Set(),drag=null,suppressClick=false,wheelSum=0,wheelTime=0,wheelLock=0,renderRevision=0;
 try{language=localStorage.getItem('ben-cue-v3-language')||'en';if(!['en','ko','both'].includes(language))language='en';}catch{}
+let keywordOverrides=loadOverrides(null);
+try{keywordOverrides=loadOverrides(localStorage.getItem(STORAGE_KEY));}catch{$('keywordHelp').textContent='단어 클릭·탭으로 강조/해제 · 현재 브라우저에서 저장할 수 없습니다.';}
+const highlight=(text,key,lang,kind='answer')=>interactiveHighlight(text,key,lang,kind,keywordOverrides);
 $('language').value=language;
 const question=c=>language==='ko'?(c.questionKo||c.title):(c.questionEn||c.title);
 function qa(qe,qk,en,ko,follow=false,key){const tag=follow?'h3':'h2',cls=follow?'follow-question':'main-question',koFirst=language==='ko';return `<${tag} class="${cls}" lang="${koFirst?'ko':'en'}">${highlight(koFirst?qk:qe,key,koFirst?'ko':'en','question')}</${tag}><p class="answer" lang="${koFirst?'ko':'en'}">${highlight(koFirst?ko:en,key,koFirst?'ko':'en')}</p>${language==='both'?`<section class="translation" lang="ko"><${tag} class="${cls}">${highlight(qk,key,'ko','question')}</${tag}><p class="answer">${highlight(ko,key,'ko')}</p></section>`:''}`;}
@@ -21,7 +24,7 @@ function render({delta=0,rebuild=false,focus=true}={}){
  for(const x of visible){let node=nodes.get(x.card.id);if(!node){node=makeCard(x.card,x.index);nodes.set(x.card.id,node);place(node,initial?x.offset:x.offset+delta);container.append(node);}}
  const active=nodes.get(questions[index].id);active.setAttribute('aria-hidden','false');
  if(focus){const body=active.querySelector('.card-body');body.scrollTop=0;body.focus({preventScroll:true});}
- for(const [id,node] of nodes){const selected=id===questions[index].id;node.classList.toggle('is-active',selected);node.setAttribute('aria-hidden',String(!selected));if(!needed.has(id)){place(node,Number(node.dataset.offset)-delta);setTimeout(()=>{if(!needed.has(id)&&nodes.get(id)===node){node.remove();nodes.delete(id);}},420);}}
+ for(const [id,node] of nodes){const selected=id===questions[index].id;node.classList.toggle('is-active',selected);node.setAttribute('aria-hidden',String(!selected));for(const word of node.querySelectorAll('[data-word]'))word.tabIndex=selected?0:-1;if(!needed.has(id)){place(node,Number(node.dataset.offset)-delta);setTimeout(()=>{if(!needed.has(id)&&nodes.get(id)===node){node.remove();nodes.delete(id);}},420);}}
  requestAnimationFrame(()=>{if(revision!==renderRevision)return;for(const x of visible){const node=nodes.get(x.card.id);if(node)place(node,x.offset);}});
  $('position').textContent=`${deck==='core'?'CEO 핵심':deck==='technical'?'기술 보충':'CEO 전체'} · ${index+1} / ${questions.length}`;
  $('cardCount').textContent=`${String(index+1).padStart(2,'0')} / ${questions.length}`;$('questionPicker').value=questions[index].id;
@@ -37,7 +40,17 @@ function go(next){if(!questions.length)return;let delta=next-index;const target=
 function step(delta){go(index+delta);}
 $('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 for(const id of ['dots','related','questionButtons'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b)go(questions.findIndex(c=>c.id===b.dataset.select));});
-container.addEventListener('click',e=>{if(suppressClick)return;const node=e.target.closest('[data-card]');if(node&&node.dataset.card!==questions[index]?.id)go(questions.findIndex(c=>c.id===node.dataset.card));});
+container.addEventListener('click',e=>{
+ if(suppressClick)return;const node=e.target.closest('[data-card]');
+ if(node&&node.dataset.card!==questions[index]?.id){go(questions.findIndex(c=>c.id===node.dataset.card));return;}
+ const word=e.target.closest('[data-word]');if(!word||!node?.classList.contains('is-active'))return;
+ if(e.detail>0&&window.getSelection()?.toString())return;
+ const selected=toggleOverride(keywordOverrides,word.dataset.word,word.dataset.baseline==='true');
+ word.classList.toggle('intent-keyword',selected);word.setAttribute('aria-pressed',String(selected));word.title=selected?'중요 키워드 해제':'중요 키워드 지정';
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(keywordOverrides));$('keywordHelp').textContent='단어 클릭·탭: 강조/해제 · 이 브라우저에 저장됨';}
+ catch{$('keywordHelp').textContent='강조가 변경됐지만 저장하지 못했습니다. 새로고침하면 사라질 수 있습니다.';}
+});
+container.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-word]')){e.preventDefault();e.target.click();}});
 $('questionPicker').onchange=e=>go(questions.findIndex(c=>c.id===e.target.value));
 $('deck').onchange=e=>{deck=e.target.value;index=0;refresh();};
 $('language').onchange=e=>{language=e.target.value;try{localStorage.setItem('ben-cue-v3-language',language);}catch{}refresh();};
@@ -48,5 +61,5 @@ function finishDrag(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const
 stage.addEventListener('pointerup',e=>finishDrag(e));stage.addEventListener('pointercancel',e=>finishDrag(e,true));
 stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<3)return;e.preventDefault();const now=performance.now();if(now<wheelLock)return;if(now-wheelTime>220)wheelSum=0;wheelTime=now;wheelSum+=e.deltaX;if(Math.abs(wheelSum)>55){step(wheelSum>0?1:-1);wheelSum=0;wheelLock=now+550;}},{passive:false});
 new ResizeObserver(size).observe(stage);
-async function init(){try{const response=await fetch('../../content.json',{cache:'no-cache'});if(!response.ok)throw Error('load');const c=await response.json();cards=c.cards.filter(c=>Object.hasOwn(content,c.id)).map(c=>({...c,questionEn:content[c.id].questionEn,coreFollowupIndex:0}));answers=Object.fromEntries(Object.entries(content).map(([id,b])=>[id,{en:b.en,ko:b.ko,followups:[{...b.followup,emphasisKey:id+'-f1'}]}]));const hash=decodeURIComponent(location.hash.slice(1)),target=cards.find(c=>hash===c.id||hash.startsWith(c.id+'-f'));if(target&&!target.ceoCore){deck=['ben-technical','project-technical'].includes(target.ceoTrack)?'technical':'all';$('deck').value=deck;}questions=questionDeck(cards,deck);index=Math.max(0,questions.findIndex(c=>c.id===target?.id));refresh();const f=hash.match(/-f(\d+)$/);if(f)requestAnimationFrame(()=>{const body=nodes.get(questions[index].id)?.querySelector('.card-body'),follow=body?.querySelector(`[data-follow="${Number(f[1])}"]`);if(follow)body.scrollTop=follow.offsetTop-body.offsetTop-18;});if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js?v=20261130-1').catch(()=>{});}catch{$('position').textContent='카드를 불러오지 못했습니다. 새로고침해 주세요.';}}
+async function init(){try{const response=await fetch('../../content.json',{cache:'no-cache'});if(!response.ok)throw Error('load');const c=await response.json();cards=c.cards.filter(c=>Object.hasOwn(content,c.id)).map(c=>({...c,questionEn:content[c.id].questionEn,coreFollowupIndex:0}));answers=Object.fromEntries(Object.entries(content).map(([id,b])=>[id,{en:b.en,ko:b.ko,followups:[{...b.followup,emphasisKey:id+'-f1'}]}]));const hash=decodeURIComponent(location.hash.slice(1)),target=cards.find(c=>hash===c.id||hash.startsWith(c.id+'-f'));if(target&&!target.ceoCore){deck=['ben-technical','project-technical'].includes(target.ceoTrack)?'technical':'all';$('deck').value=deck;}questions=questionDeck(cards,deck);index=Math.max(0,questions.findIndex(c=>c.id===target?.id));refresh();const f=hash.match(/-f(\d+)$/);if(f)requestAnimationFrame(()=>{const body=nodes.get(questions[index].id)?.querySelector('.card-body'),follow=body?.querySelector(`[data-follow="${Number(f[1])}"]`);if(follow)body.scrollTop=follow.offsetTop-body.offsetTop-18;});if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js?v=20261130-2').catch(()=>{});}catch{$('position').textContent='카드를 불러오지 못했습니다. 새로고침해 주세요.';}}
 init();
