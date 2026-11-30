@@ -1,4 +1,4 @@
-import {keywordSpans} from './highlights.js?v=20261130-2';
+import {keywordSpans} from './highlights.js?v=20261130-3';
 export const STORAGE_KEY='ben-cue-v3-word-keywords-v1';
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Each occurrence belongs to its exact Q&A, language and text position.

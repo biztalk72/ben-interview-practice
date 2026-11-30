@@ -1,4 +1,4 @@
-import {keywords} from './content.js?v=20261130-1';
+import {keywords} from './content.js?v=20261130-3';
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeRegExp=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function keywordSpans(text,key,language,kind='answer'){

@@ -299,6 +299,18 @@ export const content = {
       "en": "I'd need to learn BEN's actual architecture, the team's capabilities and the constraints in customer deployments, especially around voice and avatars. My adjacent experience gives me a useful foundation, but it doesn't make the systems identical. I'd close that gap through specialist collaboration and an early, measurable delivery commitment.",
       "ko": "BEN의 실제 제품 구조와 사람, 고객 제약, 특히 실시간 음성·아바타 서비스를 배워야 합니다. 인접한 AI 경험이 같다고 주장하기보다 전문가 협업과 초기에 측정할 실행으로 공백을 줄이겠습니다."
     }
+  },
+  "CEO53": {
+    "questionEn": "Before we wrap up, is there anything you'd like me to remember about you?",
+    "questionKo": "마무리하기 전에, CEO가 본인에 대해 꼭 기억했으면 하는 점과 마지막 인사를 말씀해 주세요.",
+    "en": "Thank you for the conversation. It's helped me understand what you'd need from your Engineering Director.\n\nWhat I'd like you to remember is that I connect business priorities, product judgement and hands-on execution. At VNTG, I helped build a broad technology organization. More recently, at EdenTnS, I've stayed close to production AI and customer workflows. That combination helps me see both the organizational challenge and the work on the ground.\n\nAt BEN, I'd focus on clear priorities, meaningful ownership and a team that can deliver on customer commitments. I'd bring calm judgement, raise risks early and follow through. I'd welcome the opportunity to build that with you. Thank you for your time.",
+    "ko": "오늘 말씀 나눌 수 있어 감사했습니다. BEN의 Engineering Director에게 어떤 역할을 기대하시는지 더 잘 이해할 수 있었습니다.\n\n저에 대해 기억해 주셨으면 하는 점은 사업 우선순위와 제품 판단, 현장의 실행을 연결하는 리더라는 것입니다. VNTG에서는 폭넓은 기술 조직을 만드는 데 참여했고, 최근 EdenTnS에서는 실제 운영 AI와 고객 업무 흐름을 직접 다뤄 왔습니다. 이 두 경험 덕분에 조직 차원의 과제와 현장의 구체적인 일을 함께 볼 수 있습니다.\n\nBEN에서는 명확한 우선순위와 주도적인 책임을 바탕으로 고객과의 약속을 지키는 팀을 만들고 싶습니다. 어려운 상황에서도 차분하게 판단하고 위험을 일찍 알리며, 끝까지 실행하겠습니다. 그 일을 함께할 기회를 기대합니다. 시간 내주셔서 감사합니다.",
+    "followup": {
+      "questionEn": "If I remember just one thing about you, what should it be?",
+      "questionKo": "한 가지만 기억한다면, 어떤 강점이어야 할까요?",
+      "en": "I'm a leader who connects the business goal with what the team actually delivers. I build ownership, stay close to the product and take responsibility when things get difficult. That's the combination I'd bring to BEN.",
+      "ko": "사업 목표를 팀의 실제 결과로 연결하는 리더라는 점입니다. 구성원이 주도적으로 책임지게 하고, 제품과 현장을 가까이에서 보며, 어려운 상황에서 저도 책임을 지겠습니다. 이 조합이 제가 BEN에 기여할 강점입니다."
+    }
   }
 };
 export const keywords = {
@@ -1895,5 +1907,82 @@ export const keywords = {
         "측정할 실행"
       ]
     }
+  },
+  "CEO53": {
+    "question": {
+      "en": [
+        "wrap up",
+        "remember about you"
+      ],
+      "ko": [
+        "기억했으면 하는 점",
+        "마지막 인사"
+      ]
+    },
+    "answer": {
+      "en": [
+        "business priorities",
+        "product judgement",
+        "hands-on execution",
+        "production AI",
+        "customer workflows",
+        "clear priorities",
+        "meaningful ownership",
+        "customer commitments",
+        "calm judgement",
+        "follow through"
+      ],
+      "ko": [
+        "사업 우선순위",
+        "제품 판단",
+        "현장의 실행",
+        "실제 운영 AI",
+        "고객 업무 흐름",
+        "명확한 우선순위",
+        "주도적인 책임",
+        "고객과의 약속",
+        "차분하게 판단",
+        "끝까지 실행"
+      ]
+    }
+  },
+  "CEO53-f1": {
+    "question": {
+      "en": [
+        "one thing",
+        "what should it be"
+      ],
+      "ko": [
+        "한 가지만",
+        "강점"
+      ]
+    },
+    "answer": {
+      "en": [
+        "business goal",
+        "actually delivers",
+        "build ownership",
+        "take responsibility"
+      ],
+      "ko": [
+        "사업 목표",
+        "실제 결과",
+        "주도적으로 책임",
+        "저도 책임"
+      ]
+    }
   }
 };
+export const extraCards = [
+  {
+    "id": "CEO53",
+    "group": "ceo",
+    "ceoCore": true,
+    "ceoOrder": 53,
+    "practiceOrder": 26,
+    "coreFollowupIndex": 0,
+    "title": "Closing · 강점 요약과 마무리 인사",
+    "questionEn": "Before we wrap up, is there anything you'd like me to remember about you?",
+    "questionKo": "마무리하기 전에, CEO가 본인에 대해 꼭 기억했으면 하는 점과 마지막 인사를 말씀해 주세요."
+  }
+];
