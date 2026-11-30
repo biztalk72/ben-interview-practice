@@ -16,6 +16,13 @@ The original HR, five-stage, technical, STAR, pressure, cue-card and guide categ
 - Installable manifest and service-worker offline reading after initial online load.
 - Static study and browser TTS have no CDN dependency. Neural TTS and optional local translation download model/runtime assets; no API key is required.
 
+## Cue-card versions
+
+- `cue/`: V1 study layout; `cue/v2/`: V2 carousel with a vertical question index.
+- `cue/v3/`: a separate core-25 carousel with 25 rewritten English questions and answers plus 25 representative follow-ups. English aims for natural C1–C2 executive speech, with short speaking paragraphs. Main answers are generally 97–114 words; the incident answer retains additional factual context.
+- V3 uses explicit intent phrases in questions and decision/action/evidence phrases in answers, in bold burgundy. Main English answers highlight roughly 17–28% of characters. Korean meaning is retained and highlighting expanded. This is editorial language targeting, not a formal CEFR assessment.
+- V3 keeps an independent language preference and uses its authored answers, so saved V1/V2 edits cannot silently replace the new English. V1/V2 answers and saved records remain available in those versions. Version links preserve the selected core question.
+
 ## Run locally
 
 ```sh
