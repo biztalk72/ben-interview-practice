@@ -1,5 +1,47 @@
-export {content,extraCards,revisionMap} from "../v4/content.js?v=20261201-5";
-export const keywords = {
+import {content as base,extraCards as previousCards,revisionMap as previousMap} from "../v4/content.js?v=20261202-6";
+export const content={...base,CEO54:{
+  "questionEn": "Questions to ask the CEO",
+  "questionKo": "CEO에게 물어볼 질문",
+  "en": "Choose two or three questions. Listen to the answer, then ask the follow-up that fits the conversation.",
+  "ko": "질문 두세 개를 골라 물어보세요. 답변을 들은 뒤 대화에 맞는 후속 질문을 이어가세요.",
+  "followup": {
+    "topicEn": "Business goals",
+    "topicKo": "사업 목표",
+    "questionEn": "What are the most important business goals for BEN over the next six months? How can the engineering team best support them?",
+    "questionKo": "앞으로 6개월간 BEN의 가장 중요한 사업 목표는 무엇입니까? 개발팀은 그 목표를 어떻게 가장 잘 지원할 수 있습니까?",
+    "en": "After six months, what results would show you that I’m doing well in this role?",
+    "ko": "6개월 후 어떤 결과가 나오면 제가 이 역할을 잘하고 있다고 판단하시겠습니까?"
+  },
+  "candidateQuestions": [
+    {
+      "topicEn": "Business goals",
+      "topicKo": "사업 목표",
+      "questionEn": "What are the most important business goals for BEN over the next six months? How can the engineering team best support them?",
+      "questionKo": "앞으로 6개월간 BEN의 가장 중요한 사업 목표는 무엇입니까? 개발팀은 그 목표를 어떻게 가장 잘 지원할 수 있습니까?",
+      "en": "After six months, what results would show you that I’m doing well in this role?",
+      "ko": "6개월 후 어떤 결과가 나오면 제가 이 역할을 잘하고 있다고 판단하시겠습니까?"
+    },
+    {
+      "topicEn": "Global teamwork",
+      "topicKo": "글로벌 협업",
+      "questionEn": "How do the Korea and US teams work with Product and AI/ML today? Where would you like to improve the way they work together?",
+      "questionKo": "현재 한국·미국 팀은 Product·AI/ML과 어떻게 협업합니까? 어떤 부분을 개선하고 싶으십니까?",
+      "en": "If the teams disagree on a decision that affects a customer, what should I handle myself, and when should I bring it to you?",
+      "ko": "고객에게 영향을 주는 결정에서 팀 간 의견이 다르면, 제가 직접 해결할 범위와 CEO에게 알려야 할 시점은 어떻게 됩니까?"
+    },
+    {
+      "topicEn": "Customer contact",
+      "topicKo": "고객 참여",
+      "questionEn": "How much direct contact with customers would you expect me to have? Where would my involvement be most useful?",
+      "questionKo": "제가 고객과 어느 정도 직접 소통하길 기대하십니까? 어떤 상황에서 제 참여가 가장 도움이 되겠습니까?",
+      "en": "Roughly what percentage of my time should go to customer meetings and technical training or support, compared with leading the engineering team?",
+      "ko": "고객 미팅과 기술 교육·지원에는 대략 시간의 몇 %를 쓰고, 나머지는 개발팀 리딩에 배분하길 기대하십니까?"
+    }
+  ]
+}};
+export const extraCards=[...previousCards,{"id":"CEO54","group":"ceo","ceoCore":true,"ceoOrder":54,"practiceOrder":27,"coreFollowupIndex":0,"title":"CEO에게 질문 · B2","questionEn":"Questions to ask the CEO","questionKo":"CEO에게 물어볼 질문"}];
+export const revisionMap=[...previousMap,{"id":"CEO54","title":"CEO에게 질문 · B2 / 본질문 3개와 후속 질문","jd":["C","G","L"],"evidence":"사용자가 검토·승인한 B2 질문. CEO 답변을 가정하지 않으며 실제 답변을 들은 뒤 후속 질문을 선택합니다.","order":27}];
+export const keywords={
   "CEO1": {
     "question": {
       "en": [
@@ -1529,9 +1571,108 @@ export const keywords = {
         "요구"
       ]
     }
+  },
+  "CEO54": {
+    "question": {
+      "en": [
+        "CEO"
+      ],
+      "ko": [
+        "CEO",
+        "질문"
+      ]
+    },
+    "answer": {
+      "en": [
+        "questions",
+        "answer",
+        "follow-up"
+      ],
+      "ko": [
+        "질문",
+        "답변",
+        "후속"
+      ]
+    }
+  },
+  "CEO54-f1": {
+    "question": {
+      "en": [
+        "business",
+        "goals",
+        "engineering"
+      ],
+      "ko": [
+        "사업",
+        "목표",
+        "개발팀"
+      ]
+    },
+    "answer": {
+      "en": [
+        "results",
+        "role"
+      ],
+      "ko": [
+        "결과",
+        "역할"
+      ]
+    }
+  },
+  "CEO54-f2": {
+    "question": {
+      "en": [
+        "Korea",
+        "teams",
+        "together"
+      ],
+      "ko": [
+        "한국",
+        "협업",
+        "개선"
+      ]
+    },
+    "answer": {
+      "en": [
+        "decision",
+        "customer",
+        "myself"
+      ],
+      "ko": [
+        "결정",
+        "해결",
+        "시점"
+      ]
+    }
+  },
+  "CEO54-f3": {
+    "question": {
+      "en": [
+        "contact",
+        "customers",
+        "involvement"
+      ],
+      "ko": [
+        "고객",
+        "소통",
+        "참여"
+      ]
+    },
+    "answer": {
+      "en": [
+        "percentage",
+        "training",
+        "leading"
+      ],
+      "ko": [
+        "몇",
+        "교육",
+        "리딩"
+      ]
+    }
   }
 };
-export const cloud = [
+export const cloud=[
   {
     "id": "CEO1",
     "en": "Specialty",
@@ -1661,5 +1802,10 @@ export const cloud = [
     "id": "CEO53",
     "en": "Closing",
     "ko": "마무리"
+  },
+  {
+    "id": "CEO54",
+    "en": "Ask CEO · B2",
+    "ko": "CEO에게 질문"
   }
 ];

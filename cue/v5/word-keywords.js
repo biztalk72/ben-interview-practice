@@ -1,11 +1,11 @@
-import {keywordSpans} from './highlights.js?v=20261201-5';
+import {keywordSpans} from './highlights.js?v=20261202-6';
 export const STORAGE_KEY='ben-cue-v5-word-keywords-v1';
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Each occurrence belongs to its exact Q&A, language and text position.
 export function loadOverrides(raw){
  const result=Object.create(null);
  try{const parsed=JSON.parse(raw||'{}');if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return result;
- for(const [id,value] of Object.entries(parsed)){if(typeof value!=='boolean')continue;try{const p=JSON.parse(id);if(Array.isArray(p)&&p.length===6&&/^CEO\d+(?:-f1)?$/.test(p[0])&&['en','ko'].includes(p[1])&&['question','answer'].includes(p[2])&&Number.isSafeInteger(p[3])&&p[3]>=0&&Number.isSafeInteger(p[4])&&p[4]>p[3]&&typeof p[5]==='string'&&p[5].length===p[4]-p[3])result[id]=value;}catch{}}
+ for(const [id,value] of Object.entries(parsed)){if(typeof value!=='boolean')continue;try{const p=JSON.parse(id);if(Array.isArray(p)&&p.length===6&&/^CEO\d+(?:-f[1-3])?$/.test(p[0])&&['en','ko'].includes(p[1])&&['question','answer'].includes(p[2])&&Number.isSafeInteger(p[3])&&p[3]>=0&&Number.isSafeInteger(p[4])&&p[4]>p[3]&&typeof p[5]==='string'&&p[5].length===p[4]-p[3])result[id]=value;}catch{}}
  }catch{}return result;
 }
 export function wordTokens(text,key,language,kind='answer',overrides={}){

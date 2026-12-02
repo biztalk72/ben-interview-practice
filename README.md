@@ -146,3 +146,5 @@ The default deck now contains 25 main questions and one selected follow-up per q
 ## V5 keyword cloud
 
 `cue/v5/` keeps V4's 26 bilingual question families and carousel, with smaller sentence text and at most three question/five answer recall words highlighted by default. A bilingual cloud provides one direct target per question; the active cloud term, right index and carousel stay synchronized. Clicked words use separate V5 browser storage. The PDF button opens the existing V4 content PDF.
+
+V5 update (2026-12-02): card 26 closing uses cream, and CEO question cards 24/27 use blue with explicit labels. The final card contains the three approved B2 candidate questions and their follow-ups in English/Korean; it does not invent CEO answers. The header opens the updated V5 PDF, including the same questions and color distinction. Existing keyword selections remain device-local.
