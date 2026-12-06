@@ -148,3 +148,9 @@ The default deck now contains 25 main questions and one selected follow-up per q
 `cue/v5/` keeps V4's 26 bilingual question families and carousel, with smaller sentence text and at most three question/five answer recall words highlighted by default. A bilingual cloud provides one direct target per question; the active cloud term, right index and carousel stay synchronized. Clicked words use separate V5 browser storage. The PDF button opens the existing V4 content PDF.
 
 V5 update (2026-12-02): card 26 closing uses cream, and CEO question cards 24/27 use blue with explicit labels. The final card contains the three approved B2 candidate questions and their follow-ups in English/Korean; it does not invent CEO answers. The header opens the updated V5 PDF, including the same questions and color distinction. Existing keyword selections remain device-local.
+
+## V6 technical first review (2026-12-06)
+
+`cue/v6/` provides 60 bilingual main Q&As and 60 follow-ups across 12 topics: BEN/ELM, Cataneo/media integration, LLM fundamentals, RAG, in-house model adaptation, inference/GPU/cost, agents/context, production evaluation, legacy/data, software/platform, security/voice, and team/experience. Twenty prior technical cards were rechecked and forty theory/design cards added. Designs and unknown ELM, GPU and training details remain separate from actual candidate experience. Cataneo product pages and the issuer's 2026-11-30 announcement inform the product context; links are available per card.
+
+The candidate can mark focus/hold/exclude and add notes per card, filter the deck, and export a versioned JSON review. Review and keyword state stay in this browser, independently from prior versions. Exported review or selected card IDs can be supplied to prepare V6.5; V6.5 is not automatically generated or published. The bilingual Markdown study document is linked in the header.
