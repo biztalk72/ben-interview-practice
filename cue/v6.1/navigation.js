@@ -1,0 +1,2 @@
+export function questionDeck(cards,deck){return cards.filter(c=>deck==='core'||c.topic===deck).sort((a,b)=>a.practiceOrder-b.practiceOrder);}
+export function relatedQuestions(cards,id){const i=cards.findIndex(c=>c.id===id);if(i<0)return [];const seen=new Set(),out=[];function add(card,label){if(card&&!seen.has(card.id)){seen.add(card.id);out.push({card,label});}}add(cards[i-1],'이전 질문');add(cards[i+1],'다음 질문');for(const c of cards.filter(c=>c.topic===cards[i].topic&&c.id!==id))if(out.length<5)add(c,'연관 질문');return out;}

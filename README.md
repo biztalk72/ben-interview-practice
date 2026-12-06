@@ -154,3 +154,8 @@ V5 update (2026-12-02): card 26 closing uses cream, and CEO question cards 24/27
 `cue/v6/` provides 60 bilingual main Q&As and 60 follow-ups across 12 topics: BEN/ELM, Cataneo/media integration, LLM fundamentals, RAG, in-house model adaptation, inference/GPU/cost, agents/context, production evaluation, legacy/data, software/platform, security/voice, and team/experience. Twenty prior technical cards were rechecked and forty theory/design cards added. Designs and unknown ELM, GPU and training details remain separate from actual candidate experience. Cataneo product pages and the issuer's 2026-11-30 announcement inform the product context; links are available per card.
 
 The candidate can mark focus/hold/exclude and add notes per card, filter the deck, and export a versioned JSON review. Review and keyword state stay in this browser, independently from prior versions. Exported review or selected card IDs can be supplied to prepare V6.5; V6.5 is not automatically generated or published. The bilingual Markdown study document is linked in the header.
+
+
+### V6.1 Visual technical practice
+
+`cue/v6.1/` preserves the 60 V6 bilingual answers and adds 12 Q&As on the AI software stack, agent design, ML, Kubernetes, Kubeflow and YOLO. Every card has a bilingual conceptual SVG, opt-in step playback, an SVG download and an enlarged drawing canvas (mouse/touch, undo, clear, hide reference). Drawings persist in the current tab only. V6 review and keyword storage are shared for the unchanged IDs; V6.1 exports all 72 review records for the later V6.5 scope review. Diagrams are illustrative; BEN internals and unconfirmed project/tool adoption are not asserted. YOLO imagery is synthetic. Reduced-motion users retain static step highlighting.
