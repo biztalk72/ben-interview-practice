@@ -159,3 +159,10 @@ The candidate can mark focus/hold/exclude and add notes per card, filter the dec
 ### V6.1 Visual technical practice
 
 `cue/v6.1/` preserves the 60 V6 bilingual answers and adds 12 Q&As on the AI software stack, agent design, ML, Kubernetes, Kubeflow and YOLO. Every card has a bilingual conceptual SVG, opt-in step playback, an SVG download and an enlarged drawing canvas (mouse/touch, undo, clear, hide reference). Drawings persist in the current tab only. V6 review and keyword storage are shared for the unchanged IDs; V6.1 exports all 72 review records for the later V6.5 scope review. Diagrams are illustrative; BEN internals and unconfirmed project/tool adoption are not asserted. YOLO imagery is synthetic. Reduced-motion users retain static step highlighting.
+
+
+### V6.2 Focused Technical 100 (2026-12-07)
+
+`cue/v6.2/` selects 100 complete bilingual main/follow-up Q&As from a 120-candidate pool. The four tracks are AI software stack (34), AI production (35), LLM fine-tuning (15), and legacy/media integration (16). Docker, ML/DL, Kubernetes and AWS/GCP are explained within these workflows. The 20 deferred candidates and selection reasons are retained in `documents/authoring/BEN_V6.2_Candidate_Pool_120_KO_EN.json`. Existing V6/V6.1 remain available.
+
+Every selected card has bilingual SVG downloads, typed and labeled graph edges, source links, design notes and an enlarged drawing dialog with zoom. Eighty-six maps are technical reference schematics; fourteen are decision maps rather than invented runtime topologies. Official Kubernetes, GKE, MLOps and AWS Feature Store diagrams can be compared through publisher-hosted originals. `cue/v6.2/references.html` groups the user-provided repositories and records source/selection scope; stars and update timestamps are not repeated as current facts. Shared review storage loads all 120 candidate IDs so saving this narrower selection does not discard deferred V6.1 notes; exports contain the selected 100. Keyword storage supports three-digit IDs. Drawings are per-tab and are cleared by refresh.
