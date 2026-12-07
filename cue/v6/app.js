@@ -34,7 +34,12 @@ $('cards').addEventListener('click',e=>{const word=e.target.closest('[data-word]
  const button=e.target.closest('[data-review]');if(!button)return;const id=questions[index].id;reviews[id]={status:reviews[id]?.status===button.dataset.review?'':button.dataset.review,note:reviews[id]?.note||''};saveReviews();for(const b of $('cards').querySelectorAll('[data-review]'))b.setAttribute('aria-pressed',String(b.dataset.review===reviews[id].status));if(reviewFilter!=='all')refresh();});
 $('cards').addEventListener('input',e=>{if(!e.target.matches('[data-review-note]'))return;const id=questions[index].id;reviews[id]={status:reviews[id]?.status||'',note:e.target.value.slice(0,3000)};saveReviews();});
 $('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-word]')){e.preventDefault();e.target.click();}});
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest('button,a,select,input,textarea,summary,[data-word]')||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
+document.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const target=e.target instanceof Element?e.target:null;
+ if(document.querySelector('dialog[open]')||target?.isContentEditable||target?.closest('select,input,textarea,[role="textbox"]'))return;
+ e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));
+});
 // Optional horizontal swipe changes the one active card; vertical reading remains native.
 let touchStart=null;
 $('cards').addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,a,input,textarea,summary,.visual-figure,[data-word]'))return;touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
@@ -43,4 +48,4 @@ $('cards').addEventListener('touchcancel',()=>touchStart=null,{passive:true});
 $('exportReview').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(reviewExport(reviews,deckCards),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='BEN-V6.0-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('deck').innerHTML='<option value="core">전체 100문답 / All topics</option>'+topics.map(t=>`<option value="${t.id}">${safe(t.ko)} / ${safe(t.en)}</option>`).join('');$('language').value=language;
 initVisuals();reviewSummary();refresh(location.hash.slice(1));
-if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js?v=20261207-60').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js?v=20261207-60-keys').catch(()=>{});
