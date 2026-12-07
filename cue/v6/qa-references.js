@@ -1,0 +1,4 @@
+import {content,sources} from './active-deck.js?v=20261207-60';
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function questionReferences(key){const parent=key.replace(/-f\d+$/,'');const item=content[parent];const ids=key===parent?item?.refs:(item?.followup?.refs||item?.refs);return [...new Set(ids||[])].map(id=>sources[id]).filter(s=>s&&/^https:\/\//.test(s.url));}
+export function renderReferences(key,language='en'){const refs=questionReferences(key);return `<section class="qa-references" aria-label="${language==='ko'?'참고 자료':'References'}"><h4>${language==='ko'?'참고 자료':'References'}</h4><ul>${refs.map(s=>`<li><a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.title)} ↗</a></li>`).join('')}</ul></section>`;}

@@ -1,3 +1,4 @@
+// Historical 60-card backing bank. The unified V6.0 reader uses active-deck.js (100 cards).
 // V6 broad first-review deck; 2026-12-06. No V6.5 scope is selected yet.
 export const content = {
   "V6-01": {
